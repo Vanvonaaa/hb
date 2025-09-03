@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <title>Happy Birthday Evana! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #a8e6cf 0%, #87ceeb 50%, #ffd1dc 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #87ceeb 0%, #b0e0e6 50%, #e6f3ff 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 1s ease-out, visibility 1s ease-out;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* Animated Cake Loader */
+        .cake-loader {
+            position: relative;
+            width: 200px;
+            height: 250px;
+            margin-bottom: 30px;
+        }
+
+        .cake-base {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 80px;
+            background: linear-gradient(45deg, #ffb6c1, #ffc0cb);
+            border-radius: 20px 20px 5px 5px;
+            animation: cake-glow 2s ease-in-out infinite alternate;
+        }
+
+        .cake-layer2 {
+            position: absolute;
+            bottom: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 60px;
+            background: linear-gradient(45deg, #87ceeb, #b0e0e6);
+            border-radius: 15px 15px 5px 5px;
+            animation: cake-glow 2s ease-in-out infinite alternate;
+            animation-delay: 0.3s;
+        }
+
+        .cake-layer3 {
+            position: absolute;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 45px;
+            background: linear-gradient(45deg, #fff8dc, #f0e68c);
+            border-radius: 10px 10px 5px 5px;
+            animation: cake-glow 2s ease-in-out infinite alternate;
+            animation-delay: 0.6s;
+        }
+
+        .candles {
+            position: absolute;
+            bottom: 160px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+
+        .candle {
+            width: 6px;
+            height: 25px;
+            background: #ff69b4;
+            border-radius: 3px;
+            position: relative;
+        }
+
+        .flame {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 12px;
+            background: radial-gradient(circle, #ffd700, #ff6347);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flame-flicker 0.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes cake-glow {
+            0% {
+                box-shadow: 0 0 20px rgba(255, 182, 193, 0.5);
+            }
+
+            100% {
+                box-shadow: 0 0 40px rgba(255, 182, 193, 1);
+            }
+        }
+
+        @keyframes flame-flicker {
+            0% {
+                transform: translateX(-50%) scale(1) rotate(-2deg);
+            }
+
+            100% {
+                transform: translateX(-50%) scale(1.1) rotate(2deg);
+            }
+        }
+
+        .loading-text {
+            font-size: 2rem;
+            color: #4682b4;
+            text-align: center;
+            margin-bottom: 20px;
+            animation: text-pulse 1.5s ease-in-out infinite;
+        }
+
+        .loading-progress {
+            width: 300px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #87ceeb, #ff69b4, #ffd700);
+            border-radius: 10px;
+            animation: loading-progress 3s ease-out forwards;
+        }
+
+        @keyframes text-pulse {
+
+            0%,
+            100% {
+                opacity: 0.7;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes loading-progress {
+            0% {
+                width: 0%;
+            }
+
+            100% {
+                width: 100%;
+            }
+        }
+
+        .loading-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 2rem;
+            color: #ff69b4;
+            animation: heart-float-up 4s ease-out infinite;
+        }
+
+        @keyframes heart-float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main Content - Hidden initially */
+        .main-content {
+            opacity: 0;
+            transition: opacity 1s ease-in 0.5s;
+        }
+
+        .main-content.visible {
+            opacity: 1;
+        }
+
+        /* Floating confetti animation */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff69b4;
+            animation: confetti-fall 3s linear infinite;
+            z-index: 1;
+        }
+
+        .confetti:nth-child(odd) {
+            background: #87ceeb;
+            animation-delay: -0.5s;
+        }
+
+        .confetti:nth-child(3n) {
+            background: #ffd700;
+            animation-delay: -1s;
+        }
+
+        .confetti:nth-child(4n) {
+            background: #98fb98;
+            animation-delay: -1.5s;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Camera flash effect */
+        .flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1000;
+            animation: camera-flash 0.3s ease-out;
+        }
+
+        @keyframes camera-flash {
+            0% {
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header section */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: bounce-in 2s ease-out;
+        }
+
+        .main-title {
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            color: #4682b4;
+            text-shadow: 3px 3px 0px #fff, 6px 6px 0px #87ceeb;
+            margin-bottom: 10px;
+            animation: rainbow-text 3s linear infinite;
+        }
+
+        .subtitle {
+            font-size: clamp(1.2rem, 4vw, 2.5rem);
+            color: #ff69b4;
+            text-shadow: 2px 2px 0px #fff;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce-in {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes rainbow-text {
+            0% {
+                color: #4682b4;
+            }
+
+            16% {
+                color: #ff69b4;
+            }
+
+            33% {
+                color: #ffd700;
+            }
+
+            50% {
+                color: #98fb98;
+            }
+
+            66% {
+                color: #da70d6;
+            }
+
+            83% {
+                color: #87ceeb;
+            }
+
+            100% {
+                color: #4682b4;
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Photo gallery section */
+        .photo-section {
+            margin: 50px 0;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: clamp(1.5rem, 5vw, 3rem);
+            color: #4682b4;
+            text-shadow: 2px 2px 0px #fff;
+            margin-bottom: 30px;
+            animation: slide-in-left 1s ease-out;
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        /* Enhanced Photo Cards */
+        .photo-card {
+            background: linear-gradient(145deg, #ffffff, #f0f8ff);
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow:
+                0 20px 40px rgba(0, 0, 0, 0.1),
+                0 15px 12px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            transform: translateY(0) rotate(0deg);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(135, 206, 235, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .photo-card:hover::before {
+            left: 100%;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow:
+                0 35px 60px rgba(0, 0, 0, 0.15),
+                0 25px 25px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        .photo-card:nth-child(even) {
+            background: linear-gradient(145deg, #f8f8ff, #e6f3ff);
+        }
+
+        .photo-content {
+            background: linear-gradient(135deg, #87ceeb 0%, #b0e0e6 50%, #e0f6ff 100%);
+            border-radius: 20px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #fff;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-content::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+            transform: rotate(45deg);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+
+            0%,
+            100% {
+                transform: rotate(45deg) translate(-50%, -50%);
+            }
+
+            50% {
+                transform: rotate(45deg) translate(50%, 50%);
+            }
+        }
+
+        .photo-label {
+            font-size: 1.2rem;
+            color: #4682b4;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Polaroid style variant */
+        .photo-card.polaroid {
+            background: #fff;
+            padding: 20px 20px 40px 20px;
+            transform: rotate(-3deg);
+        }
+
+        .photo-card.polaroid:nth-child(even) {
+            transform: rotate(3deg);
+        }
+
+        .photo-card.polaroid:hover {
+            transform: rotate(0deg) translateY(-15px) scale(1.05);
+        }
+
+        @keyframes slide-in-left {
+            0% {
+                transform: translateX(-100px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Birthday message section */
+        .message-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            margin: 50px 0;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            animation: fade-in-up 2s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #87ceeb, #ff69b4, #ffd700, #98fb98, #87ceeb);
+            background-size: 200% 100%;
+            animation: rainbow-border 3s linear infinite;
+        }
+
+        @keyframes rainbow-border {
+            0% {
+                background-position: 0% 0%;
+            }
+
+            100% {
+                background-position: 200% 0%;
+            }
+        }
+
+        .birthday-message {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: #4682b4;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        @keyframes fade-in-up {
+            0% {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Floating balloons */
+        .balloon {
+            position: fixed;
+            width: 60px;
+            height: 80px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: balloon-float 6s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .balloon:before {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100px;
+            background: #333;
+        }
+
+        .balloon1 {
+            background: #87ceeb;
+            top: 20%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .balloon2 {
+            background: #ff69b4;
+            top: 30%;
+            right: 5%;
+            animation-delay: -2s;
+        }
+
+        .balloon3 {
+            background: #ffd700;
+            top: 50%;
+            left: 10%;
+            animation-delay: -4s;
+        }
+
+        @keyframes balloon-float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+
+        /* Camera shutter animation */
+        .camera-shutter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(145deg, #4682b4, #5a9fd4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            animation: shutter-pulse 2s ease-in-out infinite;
+            z-index: 100;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            font-size: 1.5rem;
+        }
+
+        .camera-shutter:hover {
+            animation: shutter-spin 0.5s ease-in-out;
+            transform: scale(1.1);
+        }
+
+        @keyframes shutter-pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            }
+
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+            }
+        }
+
+        @keyframes shutter-spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Sparkles animation */
+        .sparkle {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: sparkle-twinkle 2s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes sparkle-twinkle {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Birthday cake section */
+        .cake-section {
+            text-align: center;
+            margin: 50px 0;
+            animation: slide-in-right 2s ease-out;
+        }
+
+        .cake {
+            font-size: 8rem;
+            margin: 20px 0;
+            animation: cake-bounce 3s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .cake:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes slide-in-right {
+            0% {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes cake-bounce {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .photo-gallery {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px;
+            }
+
+            .message-section {
+                padding: 25px;
+                margin: 30px 0;
+            }
+
+            .balloon {
+                width: 40px;
+                height: 60px;
+            }
+
+            .camera-shutter {
+                width: 60px;
+                height: 60px;
+                font-size: 1.2rem;
+            }
+
+            .cake-loader {
+                width: 150px;
+                height: 200px;
+            }
+
+            .loading-text {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .photo-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .cake {
+                font-size: 6rem;
+            }
+
+            .photo-gallery {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            }
+        }
+
+        .photo-section {
+            text-align: center;
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            justify-items: center;
+            /* يسنتر الكروت أفقيًا */
+            align-items: stretch;
+            /* يخلي كل كارت ياخد ارتفاعه */
+            max-width: 1100px;
+            margin: 0 auto;
+            /* يسنتر الجريد نفسه */
+        }
+
+        .photo-card {
+            width: 100%;
+            max-width: 320px;
+            /* عرض لطيف للكارت */
+        }
+
+        .photo-content {
+            height: 220px;
+            /* ارتفاع ثابت علشان الصور ما تتنططش */
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .photo-content img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* يملأ الإطار من غير مطّ */
+            display: block;
+            /* يشيل الـ gap الأبيض */
+            border-radius: 20px;
+        }
+
+        .photo-label {
+            margin-top: 8px;
+            font-size: 1.1rem;
+            color: #4682b4;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-hearts">
+            <div class="floating-heart" style="left: 10%; animation-delay: 0s;">💕</div>
+            <div class="floating-heart" style="left: 30%; animation-delay: 1s;">💖</div>
+            <div class="floating-heart" style="left: 50%; animation-delay: 2s;">💝</div>
+            <div class="floating-heart" style="left: 70%; animation-delay: 3s;">💗</div>
+            <div class="floating-heart" style="left: 90%; animation-delay: 0.5s;">💕</div>
+        </div>
+
+        <div class="cake-loader">
+            <div class="cake-base"></div>
+            <div class="cake-layer2"></div>
+            <div class="cake-layer3"></div>
+            <div class="candles">
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading-text">🎂 Preparing Evana's Birthday ... 🎂</div>
+        <div class="loading-progress">
+            <div class="progress-bar"></div>
+        </div>
+        <div style="color: #4682b4; font-size: 1.2rem; margin-top: 10px;">✨ Almost ready! ✨</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Floating confetti -->
+        <div class="confetti" style="left: 10%; animation-delay: 0s;"></div>
+        <div class="confetti" style="left: 20%; animation-delay: -0.3s;"></div>
+        <div class="confetti" style="left: 30%; animation-delay: -0.6s;"></div>
+        <div class="confetti" style="left: 40%; animation-delay: -0.9s;"></div>
+        <div class="confetti" style="left: 50%; animation-delay: -1.2s;"></div>
+        <div class="confetti" style="left: 60%; animation-delay: -1.5s;"></div>
+        <div class="confetti" style="left: 70%; animation-delay: -1.8s;"></div>
+        <div class="confetti" style="left: 80%; animation-delay: -2.1s;"></div>
+        <div class="confetti" style="left: 90%; animation-delay: -2.4s;"></div>
+
+        <!-- Floating balloons -->
+        <div class="balloon balloon1"></div>
+        <div class="balloon balloon2"></div>
+        <div class="balloon balloon3"></div>
+
+        <!-- Camera shutter button -->
+        <!-- <div class="camera-shutter" onclick="takePhoto()">📸</div> -->
+
+        <!-- Flash effect -->
+        <div class="flash" id="flash"></div>
+
+        <!-- Sparkles -->
+        <div class="sparkle" style="top: 15%; left: 15%; animation-delay: 0s;"></div>
+        <div class="sparkle" style="top: 25%; left: 85%; animation-delay: -0.5s;"></div>
+        <div class="sparkle" style="top: 45%; left: 20%; animation-delay: -1s;"></div>
+        <div class="sparkle" style="top: 65%; left: 90%; animation-delay: -1.5s;"></div>
+        <div class="sparkle" style="top: 80%; left: 30%; animation-delay: -2s;"></div>
+
+        <div class="container">
+            <!-- Header -->
+            <div class="header">
+                <h1 class="main-title">Happy Birthday Evana!</h1>
+                <p class="subtitle">🎉 Vanvona's Special Day 🎉</p>
+            </div>
+
+            <!-- Photo Gallery Section -->
+            <div class="photo-section">
+                <h2 class="section-title">📷 Shining Through the Lens 📷</h2>
+
+                <div class="photo-gallery">
+                    <div class="photo-card" onclick="takePhoto()">
+                        <div class="photo-content">
+                            <img src="https://i.ibb.co/LDp1PqCV/1.jpg" alt="Evana 1" />
+                        </div>
+                        <div class="photo-label">Moonlight</div>
+                    </div>
+
+                    <div class="photo-card" onclick="takePhoto()">
+                        <div class="photo-content">
+                            <img src="https://i.ibb.co/1f84kMw1/3.jpg" alt="Evana 2" />
+                        </div>
+                        <div class="photo-label">Future CEO</div>
+                    </div>
+
+                    <div class="photo-card" onclick="takePhoto()">
+                        <div class="photo-content">
+                            <img src="https://i.ibb.co/cSrnfdYr/2.jpg" alt="Evana 3" />
+                        </div>
+                        <div class="photo-label">Heart of the party</div>
+                    </div>
+
+                    <div class="photo-card" onclick="takePhoto()">
+                        <div class="photo-content">
+                            <img src="https://i.ibb.co/nMcc92vH/4.jpg" alt="Evana 4" />
+                        </div>
+                        <div class="photo-label">Best Player Ever</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Birthday Message -->
+        <div class="message-section">
+            <p class="birthday-message">
+                🌟 Vanvona 🌟<br><br>
+                Happy Birthday to our multi-talented star! 🎉<br>
+                You’re not just the queen of photos 📷,<br>
+                you’re also the master of the kitchen 🍳 (no one cooks like you!),<br>
+                the one who never says no to good food 🍔🍰,<br>
+                and the volleyball champ who owns the court 🏐💪.<br><br>
+                May this year bring you:<br>
+                💙 Baby blue vibes you love 💙<br>
+                🎂 More food, more fun, more laughter 🎂<br>
+                🏐 Wins on and off the court 🏐<br>
+                Keep playing, keep cooking, keep shining, and keep being amazing! 🌟<br>
+                💕 Happy Birthday Vanvona 💕
+            </p>
+
+
+        </div>
+
+        <!-- Birthday Cake -->
+        <div class="cake-section">
+            <h2 class="section-title">🎂 Make a Wish! 🎂</h2>
+            <div class="cake" onclick="blowCandles()">🎂</div>
+            <p style="color: #4682b4; font-size: 1.2rem; margin-top: 10px;">Click the cake to blow out the candles!
+                🕯️</p>
+        </div>
+    </div>
+    </div>
+
+    <script>
+        // Loading Screen Management
+        window.addEventListener('load', function () {
+            setTimeout(() => {
+                const loadingScreen = document.getElementById('loadingScreen');
+                const mainContent = document.getElementById('mainContent');
+
+                loadingScreen.classList.add('hidden');
+
+                setTimeout(() => {
+                    mainContent.classList.add('visible');
+                }, 500);
+            }, 3500); // Show loading for 3.5 seconds
+        });
+
+        // Camera flash effect
+        function takePhoto() {
+            const flash = document.getElementById('flash');
+            flash.style.animation = 'camera-flash 0.3s ease-out';
+
+            // Create camera click effect
+            const clickEffect = document.createElement('div');
+            clickEffect.innerHTML = '📸';
+            clickEffect.style.position = 'fixed';
+            clickEffect.style.left = '50%';
+            clickEffect.style.top = '50%';
+            clickEffect.style.transform = 'translate(-50%, -50%)';
+            clickEffect.style.fontSize = '4rem';
+            clickEffect.style.zIndex = '9999';
+            clickEffect.style.pointerEvents = 'none';
+            clickEffect.style.animation = 'photo-pop 0.8s ease-out forwards';
+
+            document.body.appendChild(clickEffect);
+
+            setTimeout(() => {
+                flash.style.animation = '';
+                clickEffect.remove();
+            }, 800);
+        }
+
+        // Add photo pop animation
+        const photoPopStyle = document.createElement('style');
+        photoPopStyle.textContent = `
+            @keyframes photo-pop {
+                0% {
+                    opacity: 0;
+                    transform: translate(-50%, -50%) scale(0);
+                }
+                50% {
+                    opacity: 1;
+                    transform: translate(-50%, -50%) scale(1.2);
+                }
+                100% {
+                    opacity: 0;
+                    transform: translate(-50%, -50%) scale(0);
+                }
+            }
+        `;
+        document.head.appendChild(photoPopStyle);
+
+        // Cake candle blowing effect
+        function blowCandles() {
+            const cake = document.querySelector('.cake');
+            cake.innerHTML = '🍰';
+            cake.style.animation = 'cake-bounce 0.5s ease-out';
+
+            // Create floating hearts
+            for (let i = 0; i < 12; i++) {
+                createFloatingHeart();
+            }
+
+            // Create wish granted message
+            const wishMessage = document.createElement('div');
+            wishMessage.innerHTML = '✨ كفاية نوووووم بقي ✨';
+            wishMessage.style.position = 'fixed';
+            wishMessage.style.left = '50%';
+            wishMessage.style.top = '40%';
+            wishMessage.style.transform = 'translate(-50%, -50%)';
+            wishMessage.style.fontSize = '3rem';
+            wishMessage.style.color = '#ffd700';
+            wishMessage.style.textShadow = '2px 2px 4px rgba(0,0,0,0.5)';
+            wishMessage.style.zIndex = '9999';
+            wishMessage.style.pointerEvents = 'none';
+            wishMessage.style.animation = 'wish-appear 3s ease-out forwards';
+
+            document.body.appendChild(wishMessage);
+
+            setTimeout(() => {
+                cake.innerHTML = '🎂';
+                cake.style.animation = 'cake-bounce 3s ease-in-out infinite';
+                wishMessage.remove();
+            }, 3000);
+        }
+
+        // Create floating hearts when cake is clicked
+        function createFloatingHeart() {
+            const hearts = ['💕', '💖', '💝', '💗', '💓', '💘'];
+            const heart = document.createElement('div');
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.position = 'fixed';
+            heart.style.fontSize = Math.random() * 2 + 1.5 + 'rem';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.top = window.innerHeight + 'px';
+            heart.style.zIndex = '999';
+            heart.style.pointerEvents = 'none';
+            heart.style.animation = 'heart-float 4s ease-out forwards';
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+
+        // Add heart floating and wish appear animations
+        const additionalStyle = document.createElement('style');
+        additionalStyle.textContent = `
+            @keyframes heart-float {
+                0% {
+                    transform: translateY(0px) rotate(0deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(-${window.innerHeight + 200}px) rotate(720deg);
+                    opacity: 0;
+                }
+            }
+            
+            @keyframes wish-appear {
+                0% {
+                    transform: translate(-50%, -50%) scale(0);
+                    opacity: 0;
+                }
+                20% {
+                    transform: translate(-50%, -50%) scale(1.2);
+                    opacity: 1;
+                }
+                80% {
+                    transform: translate(-50%, -50%) scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translate(-50%, -50%) scale(0);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(additionalStyle);
+
+        // Add more dynamic sparkles
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * window.innerWidth + 'px';
+            sparkle.style.top = Math.random() * window.innerHeight + 'px';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => {
+                sparkle.remove();
+            }, 2000);
+        }
+
+        // Generate sparkles periodically
+        setInterval(createSparkle, 1500);
+
+        // Add photo frame interaction effects
+        document.querySelectorAll('.photo-card').forEach(frame => {
+            frame.addEventListener('click', function () {
+                this.style.transform = 'translateY(-20px) scale(1.1)';
+
+                // Create sparkle burst around the clicked card
+                const rect = this.getBoundingClientRect();
+                for (let i = 0; i < 8; i++) {
+                    const sparkle = document.createElement('div');
+                    sparkle.innerHTML = '✨';
+                    sparkle.style.position = 'fixed';
+                    sparkle.style.left = rect.left + rect.width / 2 + 'px';
+                    sparkle.style.top = rect.top + rect.height / 2 + 'px';
+                    sparkle.style.fontSize = '1.5rem';
+                    sparkle.style.pointerEvents = 'none';
+                    sparkle.style.zIndex = '999';
+
+                    const angle = (i / 8) * Math.PI * 2;
+                    const distance = 100;
+                    const endX = rect.left + rect.width / 2 + Math.cos(angle) * distance;
+                    const endY = rect.top + rect.height / 2 + Math.sin(angle) * distance;
+
+                    sparkle.style.animation = `sparkle-burst 1s ease-out forwards`;
+                    sparkle.style.setProperty('--end-x', endX + 'px');
+                    sparkle.style.setProperty('--end-y', endY + 'px');
+
+                    document.body.appendChild(sparkle);
+
+                    setTimeout(() => sparkle.remove(), 1000);
+                }
+
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 300);
+            });
+        });
+
+        // Add sparkle burst animation
+        const sparkleStyle = document.createElement('style');
+        sparkleStyle.textContent = `
+            @keyframes sparkle-burst {
+                0% {
+                    transform: scale(0);
+                    opacity: 1;
+                }
+                50% {
+                    transform: scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: scale(0) translate(var(--end-x, 0), var(--end-y, 0));
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(sparkleStyle);
+
+        // Birthday countdown or special message
+        function showBirthdayMessage() {
+            const today = new Date();
+            const birthday = new Date(2025, 8, 4); // September 4th, 2025 (month is 0-indexed)
+
+            if (today.getMonth() === birthday.getMonth() && today.getDate() === birthday.getDate()) {
+                // It's the birthday!
+                setTimeout(() => {
+                    // Create special birthday popup
+                    const birthdayPopup = document.createElement('div');
+                    birthdayPopup.innerHTML = `
+                        <div style="background: linear-gradient(135deg, #87ceeb, #ff69b4); 
+                                    color: white; 
+                                    padding: 30px; 
+                                    border-radius: 25px; 
+                                    text-align: center; 
+                                    font-size: 1.5rem; 
+                                    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+                                    max-width: 400px;
+                                    position: relative;">
+                            🎉 IT'S YOUR BIRTHDAY TODAY, EVANA! 🎉<br><br>
+                            🎂 Hope you have the most amazing day ever! 💕<br><br>
+                            <button onclick="this.parentElement.parentElement.remove()" 
+                                    style="background: #fff; 
+                                           color: #4682b4; 
+                                           border: none; 
+                                           padding: 10px 20px; 
+                                           border-radius: 15px; 
+                                           font-size: 1.1rem; 
+                                           cursor: pointer; 
+                                           margin-top: 15px;">
+                                Thank you! ✨
+                            </button>
+                        </div>
+                    `;
+
+                    birthdayPopup.style.position = 'fixed';
+                    birthdayPopup.style.top = '50%';
+                    birthdayPopup.style.left = '50%';
+                    birthdayPopup.style.transform = 'translate(-50%, -50%)';
+                    birthdayPopup.style.zIndex = '10000';
+                    birthdayPopup.style.animation = 'popup-appear 0.5s ease-out';
+
+                    document.body.appendChild(birthdayPopup);
+                }, 4000);
+            }
+        }
+
+        // Add popup animation
+        const popupStyle = document.createElement('style');
+        popupStyle.textContent = `
+            @keyframes popup-appear {
+                0% {
+                    transform: translate(-50%, -50%) scale(0);
+                    opacity: 0;
+                }
+                100% {
+                    transform: translate(-50%, -50%) scale(1);
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(popupStyle);
+
+        // Initialize birthday check after loading
+        setTimeout(showBirthdayMessage, 5000);
+
+        // Add interactive mouse trail
+        document.addEventListener('mousemove', function (e) {
+            if (Math.random() < 0.02) { // 2% chance on mouse move
+                const sparkle = document.createElement('div');
+                sparkle.innerHTML = ['✨', '💫', '⭐', '🌟'][Math.floor(Math.random() * 4)];
+                sparkle.style.position = 'fixed';
+                sparkle.style.left = e.clientX + 'px';
+                sparkle.style.top = e.clientY + 'px';
+                sparkle.style.fontSize = Math.random() * 1 + 0.8 + 'rem';
+                sparkle.style.pointerEvents = 'none';
+                sparkle.style.zIndex = '999';
+                sparkle.style.animation = 'sparkle-twinkle 1.5s ease-out forwards';
+
+                document.body.appendChild(sparkle);
+
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 1500);
+            }
+        });
+
+        // Add loading screen hearts animation
+        function createLoadingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = ['💕', '💖', '💝', '💗', '💓'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 4 + 's';
+
+            const loadingHearts = document.querySelector('.loading-hearts');
+            if (loadingHearts) {
+                loadingHearts.appendChild(heart);
+
+                setTimeout(() => {
+                    if (heart.parentNode) {
+                        heart.remove();
+                    }
+                }, 4000);
+            }
+        }
+
+        // Create additional loading hearts
+        const heartInterval = setInterval(() => {
+            const loadingScreen = document.getElementById('loadingScreen');
+            if (!loadingScreen.classList.contains('hidden')) {
+                createLoadingHeart();
+            } else {
+                clearInterval(heartInterval);
+            }
+        }, 800);
+
+        // Add keyboard interactions
+        document.addEventListener('keydown', function (e) {
+            if (e.key === ' ' || e.key === 'Enter') {
+                takePhoto();
+            }
+            if (e.key === 'c' || e.key === 'C') {
+                blowCandles();
+            }
+        });
+
+        // Add touch support for mobile
+        let touchStartTime = 0;
+        document.addEventListener('touchstart', function (e) {
+            touchStartTime = Date.now();
+        });
+
+        document.addEventListener('touchend', function (e) {
+            const touchDuration = Date.now() - touchStartTime;
+            if (touchDuration > 500) { // Long press
+                takePhoto();
+            }
+        });
+
+        console.log("🎉 Happy Birthday Evana! 🎉");
+        console.log("✨ Keyboard shortcuts:");
+        console.log("📸 Space/Enter - Take Photo");
+        console.log("🎂 C - Blow Candles");
+        console.log("📱 Long press anywhere - Take Photo");
+    </script>
+</body>
+
+</html>
